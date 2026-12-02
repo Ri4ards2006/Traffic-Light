@@ -2,6 +2,7 @@
 name = "traffic-light-typestate"
 version = "0.3.0"
 edition = "2021"
+rust-version = "1.80"
 description = "Typestate-verified Traffic-Light FSM (invalid transitions = compile error) + ratatui interactive TUI simulator"
 license = "MIT"
 

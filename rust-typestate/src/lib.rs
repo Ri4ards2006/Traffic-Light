@@ -59,29 +59,44 @@ pub struct Intersection<S> {
 
 impl Intersection<AllRed> {
     pub const fn new(active_lane: u8) -> Self {
-        Self { active_lane, _state: PhantomData }
+        Self {
+            active_lane,
+            _state: PhantomData,
+        }
     }
 
     pub const fn to_red_yellow(self, next_lane: u8) -> Intersection<RedYellow> {
-        Intersection { active_lane: next_lane % 4, _state: PhantomData }
+        Intersection {
+            active_lane: next_lane % 4,
+            _state: PhantomData,
+        }
     }
 }
 
 impl Intersection<RedYellow> {
     pub const fn to_green(self) -> Intersection<Green> {
-        Intersection { active_lane: self.active_lane, _state: PhantomData }
+        Intersection {
+            active_lane: self.active_lane,
+            _state: PhantomData,
+        }
     }
 }
 
 impl Intersection<Green> {
     pub const fn to_yellow(self) -> Intersection<Yellow> {
-        Intersection { active_lane: self.active_lane, _state: PhantomData }
+        Intersection {
+            active_lane: self.active_lane,
+            _state: PhantomData,
+        }
     }
 }
 
 impl Intersection<Yellow> {
     pub const fn to_all_red(self) -> Intersection<AllRed> {
-        Intersection { active_lane: self.active_lane, _state: PhantomData }
+        Intersection {
+            active_lane: self.active_lane,
+            _state: PhantomData,
+        }
     }
 }
 
@@ -133,7 +148,12 @@ impl Default for DynamicIntersection {
     }
 }
 
-pub fn select_next_lane(sensors_cm: &[i32; 4], threshold: i32, manual_override: i32, current: u8) -> u8 {
+pub fn select_next_lane(
+    sensors_cm: &[i32; 4],
+    threshold: i32,
+    manual_override: i32,
+    current: u8,
+) -> u8 {
     if manual_override == 1 {
         return 0;
     }

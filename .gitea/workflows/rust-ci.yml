@@ -1,0 +1,15 @@
+name: Gitea Rust CI (Hardened)
+
+on:
+  push:
+    branches: [feat/rust-port, main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd rust-typestate && cargo fmt --check
+          cd rust-typestate && cargo clippy --all-targets -- -D warnings
+          cd rust-typestate && cargo test

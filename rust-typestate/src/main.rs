@@ -2,7 +2,9 @@ use std::io;
 use std::time::{Duration, Instant};
 
 use crossterm::event::{self, Event, KeyCode};
-use crossterm::terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen};
+use crossterm::terminal::{
+    disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen,
+};
 use crossterm::ExecutableCommand;
 use ratatui::backend::CrosstermBackend;
 use ratatui::layout::{Constraint, Direction, Layout};
@@ -38,7 +40,11 @@ fn main() -> io::Result<()> {
             let chunks = Layout::default()
                 .direction(Direction::Vertical)
                 .margin(1)
-                .constraints([Constraint::Length(3), Constraint::Min(8), Constraint::Length(3)])
+                .constraints([
+                    Constraint::Length(3),
+                    Constraint::Min(8),
+                    Constraint::Length(3),
+                ])
                 .split(f.area());
 
             let header = Paragraph::new(format!(
@@ -47,7 +53,11 @@ fn main() -> io::Result<()> {
                 state.active_lane() + 1,
                 state.phase_name()
             ))
-            .block(Block::default().borders(Borders::ALL).title("Intersection Controller"));
+            .block(
+                Block::default()
+                    .borders(Borders::ALL)
+                    .title("Intersection Controller"),
+            );
             f.render_widget(header, chunks[0]);
 
             let mut lines = Vec::new();
@@ -58,22 +68,31 @@ fn main() -> io::Result<()> {
                 } else {
                     match state {
                         DynamicIntersection::AllRed(_) => ("RED        | Ped: RED", Color::Red),
-                        DynamicIntersection::RedYellow(_) => ("RED+YELLOW | Ped: RED", Color::Yellow),
+                        DynamicIntersection::RedYellow(_) => {
+                            ("RED+YELLOW | Ped: RED", Color::Yellow)
+                        }
                         DynamicIntersection::Green(_) => ("GREEN      | Ped: LEFT", Color::Green),
                         DynamicIntersection::Yellow(_) => ("YELLOW     | Ped: RED", Color::Yellow),
                     }
                 };
                 lines.push(Line::from(vec![
                     Span::raw(format!("  Lane {} : ", lane + 1)),
-                    Span::styled(label, Style::default().fg(color).add_modifier(Modifier::BOLD)),
+                    Span::styled(
+                        label,
+                        Style::default().fg(color).add_modifier(Modifier::BOLD),
+                    ),
                 ]));
             }
-            let body = Paragraph::new(lines)
-                .block(Block::default().borders(Borders::ALL).title("4-Way Signal Matrix"));
+            let body = Paragraph::new(lines).block(
+                Block::default()
+                    .borders(Borders::ALL)
+                    .title("4-Way Signal Matrix"),
+            );
             f.render_widget(body, chunks[1]);
 
-            let help = Paragraph::new("Keys: [m] Toggle Day/Night | [1]/[2] Manual Override | [q] Quit")
-                .block(Block::default().borders(Borders::ALL));
+            let help =
+                Paragraph::new("Keys: [m] Toggle Day/Night | [1]/[2] Manual Override | [q] Quit")
+                    .block(Block::default().borders(Borders::ALL));
             f.render_widget(help, chunks[2]);
         })?;
 
@@ -82,7 +101,11 @@ fn main() -> io::Result<()> {
                 match k.code {
                     KeyCode::Char('q') => break,
                     KeyCode::Char('m') => {
-                        mode = if mode == Mode::Day { Mode::Night } else { Mode::Day };
+                        mode = if mode == Mode::Day {
+                            Mode::Night
+                        } else {
+                            Mode::Day
+                        };
                     }
                     KeyCode::Char('1') => manual = 1,
                     KeyCode::Char('2') => manual = 2,
@@ -97,7 +120,8 @@ fn main() -> io::Result<()> {
             let sensors = [30, 20, 50, 18];
             state = match state {
                 DynamicIntersection::AllRed(s) if timer >= 2 => {
-                    let next = select_next_lane(&sensors, mode.threshold_cm(), manual, s.active_lane);
+                    let next =
+                        select_next_lane(&sensors, mode.threshold_cm(), manual, s.active_lane);
                     manual = 0;
                     timer = 0;
                     DynamicIntersection::RedYellow(s.to_red_yellow(next))
