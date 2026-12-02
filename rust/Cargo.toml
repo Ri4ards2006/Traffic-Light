@@ -1,0 +1,11 @@
+[package]
+name = "traffic-light-sim"
+version = "0.2.0"
+edition = "2021"
+description = "Safe Rust 4-way Traffic-Light FSM simulator & safety invariant verifier"
+license = "MIT"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
