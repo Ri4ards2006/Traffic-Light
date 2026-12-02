@@ -1,0 +1,15 @@
+[package]
+name = "traffic-light-typestate"
+version = "0.3.0"
+edition = "2021"
+description = "Typestate-verified Traffic-Light FSM (invalid transitions = compile error) + ratatui interactive TUI simulator"
+license = "MIT"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

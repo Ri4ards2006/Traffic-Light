@@ -1,0 +1,4 @@
+ticks=1000000
+transitions=259119
+green_cycles=64780
+trace_crc32=0x61bb7267
